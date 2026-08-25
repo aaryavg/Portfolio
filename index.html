@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaryav Gupta | Portfolio</title>
+  <!-- Google Font & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --card-bg: #121620;
+      --card-border: #1f2738;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --tag-bg: #1e293b;
+      --input-bg: #0d1117;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 11, 16, 0.85);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 100;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 90px 0 60px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090b10;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .project-status-tag {
+      font-size: 0.75rem;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .project-links a {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      margin-left: 12px;
+      transition: color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-category {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .skill-category h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-list {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .skill-list li {
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 20px 24px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .timeline-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Direct Email Links Header */
+    .direct-contacts {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-badge i {
+      color: var(--accent);
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-control {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      color: #22c55e;
+    }
+
+    .form-status.error {
+      display: block;
+      color: #ef4444;
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .footer-socials a {
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      transition: color 0.2s, transform 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-socials a:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-content">
+      <a href="#" class="logo">Aaryav Gupta</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="about">
+    <div class="container">
+      <div class="badge">
+        <span class="badge-dot"></span> Available for Data Science & SWE & Student Research Internships
+      </div>
+      <h1>Applied Mathematics &<br>Software Development</h1>
+      <p class="hero-bio">
+        Incoming Applied Mathematics (Data Science) undergraduate at UC Santa Cruz. Focused on full-stack application development, database architecture, and data pipelines.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-code"></i> View Work</a>
+        <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-envelope"></i> Send Message</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="grid">
+
+        <!-- Ledgerly -->
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <div>
+                <span class="project-title">Ledgerly</span>
+                <span class="project-status-tag" style="margin-left: 8px;">Active Development</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/aaryavg" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Personal finance and budgeting platform generated with Lovable and powered by Supabase. Actively customizing database schema rules, user authentication, and custom analytical data visualizers.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag">Lovable</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <!-- CanvasFlow -->
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <div>
+                <span class="project-title">CanvasFlow</span>
+                <span class="project-status-tag" style="margin-left: 8px;">In Progress</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/aaryavg" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Python automation tool integrating directly with the Canvas LMS REST API. Extracts assignment deadlines, course metadata, and syncs student deliverables into structured calendar workflows.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Task Automation</span>
+          </div>
+        </div>
+
+        <!-- Local Pulse AI -->
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <span class="project-title">Local Pulse AI</span>
+              <div class="project-links">
+                <a href="https://github.com/aaryavg/LocalPulse-AI" target="_blank" rel="noopener noreferrer" title="View Repository"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Data processing application built in Python to aggregate, clean, and analyze localized data feeds, generating structured community summaries and visual trend insights.
+            </p>
+          </div>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Data Pipelines</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical Expertise</h2>
+      <div class="skills-wrapper">
+        <div class="skill-category">
+          <h3><i class="fa-solid fa-terminal"></i> Languages</h3>
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>JavaScript / TypeScript</li>
+            <li>HTML5 / Modern CSS</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fa-solid fa-layer-group"></i> Frameworks & DB</h3>
+          <ul class="skill-list">
+            <li>Supabase (PostgreSQL)</li>
+            <li>Lovable Prototyping</li>
+            <li>RESTful APIs</li>
+            <li>Git & GitHub</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fa-solid fa-chart-line"></i> Data & Math</h3>
+          <ul class="skill-list">
+            <li>Data Cleaning & Analysis</li>
+            <li>Relational Schema Design</li>
+            <li>Applied Mathematics</li>
+            <li>Data Structures</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience & Leadership</h2>
+      <div class="timeline">
+        
+        <!-- 1. Rumble Boxing (Present) -->
+        <div class="timeline-item">
+          <div class="timeline-title">Operations & Sales Associate</div>
+          <div class="timeline-meta">Rumble Boxing, San Ramon, CA • Jun 2024 – Present</div>
+          <div class="timeline-desc">
+            Managed client onboarding, daily point-of-sale operations, and facility member engagement workflows.
+          </div>
+        </div>
+
+        <!-- 2. Hope Avenue (2024–2026) -->
+        <div class="timeline-item">
+          <div class="timeline-title">Intern</div>
+          <div class="timeline-meta">Hope Avenue • 2024 – 2026</div>
+          <div class="timeline-desc">
+            Collaborated on organization initiatives, streamlined internal workflows, and assisted with operational execution across multi-year program goals.
+          </div>
+        </div>
+
+        <!-- 3. Sycamore Valley Elementary -->
+        <div class="timeline-item">
+          <div class="timeline-title">Student Office Manager & Assistant</div>
+          <div class="timeline-meta">Sycamore Valley Elementary, Danville, CA • Summers 2023, 2024</div>
+          <div class="timeline-desc">
+            Coordinated administrative operations, student records, and front-office communication systems.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+
+      <!-- Direct Contact Badges -->
+      <div class="direct-contacts">
+        <a href="mailto:aaryav@guptax.com" class="contact-badge" title="Work Email">
+          <i class="fa-solid fa-briefcase"></i> aaryav@guptax.com
+        </a>
+        <a href="mailto:agupt213@ucsc.edu" class="contact-badge" title="University Email">
+          <i class="fa-solid fa-graduation-cap"></i> agupt213@ucsc.edu
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <form id="contact-form" action="https://formspree.io/f/mbgrvydw" method="POST">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="_replyto" class="form-control" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" class="form-control" placeholder="Internship Opportunity / Inquiry" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="Hi Aaryav, I'd like to connect regarding..." required></textarea>
+          </div>
+          <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+          <div id="form-status" class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-socials">
+        <!-- Direct GitHub Profile -->
+        <a href="https://github.com/aaryavg" target="_blank" rel="noopener noreferrer" title="GitHub Profile">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <!-- Direct LinkedIn Profile -->
+        <a href="https://www.linkedin.com/in/aaryavg/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <!-- Handshake Profile -->
+        <a href="https://ucsc.joinhandshake.com/profiles/aaryavgupta" target="_blank" rel="noopener noreferrer" title="Handshake Profile">
+          <i class="fa-solid fa-handshake"></i>
+        </a>
+        <!-- Indeed Profile -->
+        <a href="https://profile.indeed.com/?hl=en_US&co=US&from=gnav-jobsearch--indeedmobile" target="_blank" rel="noopener noreferrer" title="Indeed Profile">
+          <i class="fa-solid fa-briefcase"></i>
+        </a>
+      </div>
+      <p>&copy; 2026 Aaryav Gupta. Built for performance and clarity.</p>
+    </div>
+  </footer>
+
+  <!-- AJAX Submission Script -->
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+      const data = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          status.className = 'form-status success';
+          status.textContent = 'Thank you! Your message has been sent successfully.';
+          form.reset();
+        } else {
+          const errorData = await response.json();
+          status.className = 'form-status error';
+          status.textContent = errorData.errors ? errorData.errors.map(err => err.message).join(', ') : 'Oops! There was a problem submitting your message.';
+        }
+      } catch (error) {
+        status.className = 'form-status error';
+        status.textContent = 'Network error: Please try again later or reach out directly via email.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      }
+    });
+  </script>
+
+</body>
+</html>
