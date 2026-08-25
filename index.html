@@ -57,7 +57,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 70px;
+      min-height: 70px;
+      padding: 8px 0;
     }
 
     .logo {
@@ -66,11 +67,12 @@
       letter-spacing: -0.5px;
       color: var(--text);
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       list-style: none;
     }
 
@@ -80,10 +82,28 @@
       font-size: 0.95rem;
       font-weight: 500;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    /* Mobile Responsive Nav Adjustment */
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none; /* Keeps header sleek and uncluttered on mobile */
+      }
+      .nav-content {
+        justify-content: center;
+      }
+      .hero {
+        padding: 48px 0 40px !important;
+      }
+      .badge {
+        font-size: 0.78rem !important;
+        padding: 6px 12px !important;
+      }
     }
 
     .hero {
@@ -102,6 +122,7 @@
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 24px;
+      max-width: 100%;
     }
 
     .badge-dot {
@@ -109,11 +130,12 @@
       height: 8px;
       background: #22c55e;
       border-radius: 50%;
+      flex-shrink: 0;
       box-shadow: 0 0 8px #22c55e;
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -1px;
@@ -322,7 +344,6 @@
       color: var(--text-muted);
     }
 
-    /* Direct Email Links Header */
     .direct-contacts {
       display: flex;
       justify-content: center;
