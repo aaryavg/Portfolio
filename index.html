@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aaryav Gupta | Portfolio</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23090b10'/><text x='50%' y='68%' font-size='55' font-weight='bold' fill='%2338bdf8' font-family='sans-serif' text-anchor='middle'>&lt;/&gt;</text></svg>" />
+  <!-- Base64 Encoded SVG Favicon for Universal Browser Support -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMDkwYjEwIi8+PHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNTUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMzhiZGY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Jmx0Oy8mZ3Q7PC90ZXh0Pjwvc3ZnPg==" />
   <!-- Google Font & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -345,6 +346,7 @@
       color: var(--text-muted);
     }
 
+    /* Direct Contact Links */
     .direct-contacts {
       display: flex;
       justify-content: center;
@@ -745,17 +747,4 @@
         } else {
           const errorData = await response.json();
           status.className = 'form-status error';
-          status.textContent = errorData.errors ? errorData.errors.map(err => err.message).join(', ') : 'Oops! There was a problem submitting your message.';
-        }
-      } catch (error) {
-        status.className = 'form-status error';
-        status.textContent = 'Network error: Please try again later or reach out directly via email.';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
-      }
-    });
-  </script>
-
-</body>
-</html>
+          status.textContent = errorData.errors ?It looks like your previous context was in a different session. Which script or project would you like the full code for?
